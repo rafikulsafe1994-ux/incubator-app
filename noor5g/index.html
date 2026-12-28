@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title></title>
+<style>html,body{margin:0;padding:0;background:#000;height:100%;overflow:hidden}
+#m{width:100vw;height:100vh;display:flex;align-items:center;justify-content:center}
+#m img,#m video{width:100%;height:100%;object-fit:contain;display:block}</style>
+</head><body><div id="m"></div>
+<script>
+async function load(){
+  try{
+    const r=await fetch('media.json?t='+Date.now(),{cache:'no-store'});
+    const d=await r.json();
+    const box=document.getElementById('m');
+    if(d.type==='video'){
+      box.innerHTML='<video src="'+d.src+'" autoplay muted loop playsinline controls></video>';
+    }else{
+      box.innerHTML='<img src="'+d.src+'" alt="">';
+    }
+  }catch(e){}
+}
+load(); setInterval(load,60000);
+</script></body></html>
